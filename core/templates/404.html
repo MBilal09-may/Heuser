@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 Not Found — Command Terminal</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #003e1f;
+      color: #d0fef5;
+      font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .error-container {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+      background: #0b2d1c;
+      border: 2px solid #d7263d;
+      border-radius: 8px;
+      padding: 40px 24px;
+      box-shadow: 0 4px 24px rgba(215, 38, 61, 0.35);
+    }
+
+    .stamp {
+      display: inline-block;
+      border: 2px solid #d7263d;
+      color: #d7263d;
+      font-weight: 900;
+      padding: 6px 16px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      transform: rotate(-3deg);
+      margin-bottom: 24px;
+      font-size: 0.9rem;
+    }
+
+    .error-code {
+      font-size: 4rem;
+      font-weight: 800;
+      color: #d7263d;
+      line-height: 1;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+    .error-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #d0fef5;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .error-desc {
+      font-size: 0.95rem;
+      color: #8b8982;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #d7263d;
+      color: #d0fef5;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 24px;
+      border-radius: 6px;
+      border: 1px solid #d0fef5;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .action-btn:hover, .action-btn:focus-visible {
+      background-color: #d0fef5;
+      color: #003e1f;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(208, 254, 245, 0.3);
+      outline: none;
+    }
+
+    .status-footer {
+      margin-top: 32px;
+      font-size: 0.78rem;
+      color: #8b8982;
+      letter-spacing: 1px;
+      border-top: 1px dashed #1f5e3e;
+      padding-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="error-container">
+    <div class="stamp">TRANSMISSION SEVERED</div>
+    <div class="error-code">404</div>
+    <h1 class="error-title">Sector Not Found // Invalid Coordinates</h1>
+    <p class="error-desc">
+      The requested terminal sector, file, or dossier link does not exist or has been de-indexed from the central registry.
+    </p>
+    <div>
+      <a href="/" class="action-btn">&#8592; Return to Headquarters</a>
+    </div>
+    <div class="status-footer">
+      BUREAU SECURITY PROTOCOL &bull; HTTP 404 RESILIENCE VERIFIED
+    </div>
+  </div>
+</body>
+</html>
