@@ -91,17 +91,11 @@ def api_view(request):
             {"error": "Bureau Error 401: Missing Security Clearance (TMDB_API_KEY not configured)."},
         )
     
-    url = "https://api.themoviedb.org/3/trending/movie/week"
-    headers = {"accept": "application/json"}
-    params = {}
-
-    if len(api_key) > 100:
-        headers["Authorization"] = f"Bearer {api_key}"
-    else:
-        params["api_key"] = api_key
+    url = "https://www.omdbapi.com/"
+    params = {"apikey": api_key, "s": "action", "type": "movie"}
 
     try:
-        response = requests.get(url, headers=headers, params=params, timeout=8)
+        response = requests.get(url, params=params, timeout=8)
         if response.status_code != 200:
             return render(
                 request,
@@ -112,19 +106,28 @@ def api_view(request):
             )
         
         data = response.json()
-        raw_movies = data.get("results", [])
+        if data.get("Response") == "False":
+            return render(
+                request,
+                "core/api_movies.html",
+                {
+                    "error": f"Bureau Error: Upstream Cinema Registry refused clearance ({data.get('Error', 'Unknown error')})."
+                },
+            )
+
+        raw_movies = data.get("Search", [])
         
         movies = []
         for item in raw_movies:
-            vote = float(item.get("vote_average", 0.0))
-            pop = float(item.get("popularity", 0.0))
+            imdb_id = item.get("imdbID", "UNKNOWN")
+            year = item.get("Year", "CLASSIFIED")
             movies.append({
-                "case_file_id": f"#BOCA-{item.get('id', 'UNKNOWN')}",
-                "title": item.get("title") or item.get("original_title") or "Untitled Motion Picture",
-                "release_date": item.get("release_date", "CLASSIFIED"),
-                "threat_rating": get_threat_rating(vote),
-                "hype_index": f"{pop:.1f} Citizen Commotion Units",
-                "overview": item.get("overview") or "No synopsis declassified.",
+                "case_file_id": f"#BOCA-{imdb_id}",
+                "title": item.get("Title") or "Untitled Motion Picture",
+                "release_date": year,
+                "threat_rating": get_threat_rating(0.0),
+                "hype_index": f"Type: {item.get('Type', 'movie').upper()}",
+                "overview": f"IMDb ID: {imdb_id} | Release Year: {year}",
             })
             
         return render(request, "core/api_movies.html", {"movies": movies})
