@@ -23,6 +23,9 @@ def custom_404_view(request, exception=None):
 def home_view(request):
     return render(request, "core/home.html")
 
+def embedded_view(request):
+    return render(request, "core/embedded.html")
+
 def rewrite_static_paths(html: str, prefix: str) -> str:
     """
     Rewrites relative asset paths (src/href not starting with http, https, /, or data:)

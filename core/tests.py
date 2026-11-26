@@ -41,3 +41,10 @@ class HubErrorHandlingTests(TestCase):
             response = self.client.get("/api/")
             self.assertEqual(response.status_code, 200)
             self.assertIn("Bureau Error 401", response.content.decode("utf-8"))
+
+    def test_embedded_view_renders_wokwi_link(self):
+        """The /embedded/ route should return 200 and include the Wokwi project link."""
+        response = self.client.get("/embedded/")
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "core/embedded.html")
+        self.assertIn("https://wokwi.com/projects/481765861301075969", response.content.decode("utf-8"))

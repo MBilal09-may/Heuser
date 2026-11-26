@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Embedded Systems Lab — HQ Command Terminal</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #003e1f;
+      color: #d0fef5;
+      font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 24px 80px;
+    }
+
+    .hub-container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .badge-bar {
+      display: inline-block;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #8b8982;
+      border: 1px solid #8b8982;
+      padding: 6px 14px;
+      border-radius: 4px;
+      margin-bottom: 18px;
+    }
+
+    .hub-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #d0fef5;
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .hub-tagline {
+      font-size: 1rem;
+      color: #8b8982;
+      margin-bottom: 24px;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.5;
+    }
+
+    .actions-bar {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: #d0fef5;
+      color: #003e1f;
+    }
+
+    .btn-primary:hover, .btn-primary:focus-visible {
+      background-color: #d7263d;
+      color: #d0fef5;
+      border-color: #d0fef5;
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: #d0fef5;
+      border-color: #8b8982;
+    }
+
+    .btn-secondary:hover, .btn-secondary:focus-visible {
+      border-color: #d0fef5;
+      background-color: rgba(208, 254, 245, 0.1);
+      outline: none;
+    }
+
+    .sim-frame-wrapper {
+      width: 100%;
+      background-color: #002914;
+      border: 2px solid #8b8982;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .sim-frame {
+      width: 100%;
+      height: 72vh;
+      min-height: 520px;
+      border: none;
+      display: block;
+    }
+
+    .return-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9999;
+      background: #d7263d;
+      color: #d0fef5;
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-family: monospace;
+      font-weight: bold;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .return-btn:hover {
+      background: #b51d31;
+    }
+  </style>
+</head>
+<body>
+  <div class="hub-container">
+    <div class="badge-bar">SECURE TERMINAL // HARDWARE SIMULATOR</div>
+    <h1 class="hub-title">EMBEDDED SYSTEMS LAB</h1>
+    <p class="hub-tagline">Interactive Wokwi microcontroller circuit simulation &amp; firmware testbed.</p>
+
+    <div class="actions-bar">
+      <a href="https://wokwi.com/projects/481765861301075969" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        Open in Wokwi &#8599;
+      </a>
+      <a href="/" class="btn btn-secondary">
+        &#8592; Return to Hub
+      </a>
+    </div>
+
+    <div class="sim-frame-wrapper">
+      <iframe
+        class="sim-frame"
+        src="https://wokwi.com/projects/481765861301075969"
+        title="Wokwi Embedded Systems Project"
+        loading="lazy"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+
+  <a href="/" class="return-btn">&#8592; Home</a>
+</body>
+</html>
